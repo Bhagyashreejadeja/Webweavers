@@ -10,12 +10,12 @@ import {
     Settings,
     HelpCircle,
     ChevronRight,
-    LogOut
+    LogOut,
+    ShieldAlert
 } from 'lucide-react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { supabase } from '../services/supabaseClient';
 
-
+import { Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 const SidebarLink = ({ icon: Icon, label, path, active }) => (
     <motion.div
@@ -41,18 +41,16 @@ const SidebarLink = ({ icon: Icon, label, path, active }) => (
 
 const Sidebar = () => {
     const location = useLocation();
-    const navigate = useNavigate();
+    const { logout, user } = useAuth();
     const currentPath = location.pathname;
 
-    const handleLogout = async () => {
-        await supabase.auth.signOut();
-        navigate('/login');
+    const handleLogout = () => {
+        logout();
     };
 
-
-
     const mainLinks = [
-        { icon: LayoutDashboard, label: 'Dashboard', path: '/' },
+        { icon: LayoutDashboard, label: 'Real-time Stats', path: '/admin/dashboard' },
+        { icon: ShieldAlert, label: 'Command Center', path: '/admin/command-center' },
         { icon: Truck, label: 'Registry', path: '/vehicles' },
         { icon: Users, label: 'Drivers', path: '/drivers' },
         { icon: Send, label: 'Dispatcher', path: '/trips' },
@@ -71,14 +69,10 @@ const Sidebar = () => {
     return (
         <aside className="fixed left-0 top-0 h-full w-64 bg-white border-r border-brown-100 flex flex-col z-40">
             {/* Logo Section */}
-            <div className="p-6 flex items-center gap-3 border-b border-brown-50">
-                <div className="w-10 h-10 bg-brown-600 rounded-xl flex items-center justify-center shadow-md">
-                    <Truck size={20} className="text-white" />
-                </div>
-                <div className="flex flex-col leading-tight">
-                    <span className="font-bold text-brown-900 text-lg font-display tracking-tight">FleetDash</span>
-                    <span className="text-[10px] text-brown-400 font-bold uppercase tracking-widest">Enterprise</span>
-                </div>
+            <div className="p-6 border-b border-brown-50">
+                <Link to="/admin/dashboard" className="flex items-center gap-3">
+                    <img src="/assets/logo.png" alt="FleetDash" className="h-10 w-auto" />
+                </Link>
             </div>
 
             {/* Navigation Links */}

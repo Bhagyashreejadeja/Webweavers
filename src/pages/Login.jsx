@@ -5,7 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { motion, AnimatePresence } from 'framer-motion';
 import { LogIn, Mail, Lock, AlertCircle, Loader2, ShieldCheck, Truck, LayoutDashboard } from 'lucide-react';
-import { supabase } from '../services/supabaseClient';
+import { useAuth } from '../context/AuthContext';
 
 const loginSchema = z.object({
     email: z.string().email('Please enter a valid email address'),
@@ -14,8 +14,23 @@ const loginSchema = z.object({
 
 const Login = () => {
     const navigate = useNavigate();
+    const { login, user } = useAuth();
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
+
+    // Redirect if already logged in
+    React.useEffect(() => {
+        if (user) {
+            const dashboardMap = {
+                FLEET_MANAGER: '/admin/dashboard',
+                LOGISTICS_HEAD: '/trips',
+                OPERATIONS_LEAD: '/vehicles',
+                SAFETY_OFFICER: '/drivers',
+                FINANCIAL_ANALYST: '/reports',
+            };
+            navigate(dashboardMap[user.role] || '/admin/dashboard');
+        }
+    }, [user, navigate]);
 
     const {
         register,
@@ -29,41 +44,19 @@ const Login = () => {
         setLoading(true);
         setError('');
 
-        try {
-            const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
-                email: data.email,
-                password: data.password
-            });
+        const result = await login(data.email, data.password);
 
-            if (authError) throw authError;
-
-            // Query profiles for RBAC
-            const { data: profile, error: profileError } = await supabase
-                .from('profiles')
-                .select('role')
-                .eq('id', authData.user.id)
-                .single();
-
-            if (profileError) throw profileError;
-
-            // Role-Based Routing
-            switch (profile.role) {
-                case 'Driver':
-                    navigate('/tactical-hud');
-                    break;
-                case 'Manager':
-                    navigate('/admin/dashboard');
-                    break;
-                case 'Dispatcher':
-                    navigate('/trips');
-                    break;
-                default:
-                    navigate('/');
-            }
-        } catch (err) {
-            console.error('Login error:', err);
-            setError(err.message || 'Authentication failed. Please check your credentials.');
-        } finally {
+        if (result.success) {
+            const dashboardMap = {
+                FLEET_MANAGER: '/admin/dashboard',
+                LOGISTICS_HEAD: '/trips',
+                OPERATIONS_LEAD: '/vehicles',
+                SAFETY_OFFICER: '/drivers',
+                FINANCIAL_ANALYST: '/reports',
+            };
+            navigate(dashboardMap[result.role] || '/admin/dashboard');
+        } else {
+            setError(result.error || 'Authentication failed. Please check your credentials.');
             setLoading(false);
         }
     };
@@ -82,15 +75,10 @@ const Login = () => {
                 className="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden relative z-10"
             >
                 {/* Branding Header */}
-                <div className="bg-indigo-600 px-8 py-10 text-center relative overflow-hidden text-white">
+                <div className="bg-indigo-600 px-8 py-10 text-center relative overflow-hidden text-white flex flex-col items-center">
                     <div className="absolute top-0 left-0 w-full h-full bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,0.05)_50%,transparent_75%)] bg-[length:250%_250%] animate-shimmer" />
-                    <div className="flex justify-center mb-4">
-                        <div className="w-16 h-16 bg-white/20 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/30 shadow-xl">
-                            <ShieldCheck size={32} strokeWidth={2.5} />
-                        </div>
-                    </div>
-                    <h1 className="text-2xl font-black tracking-tight font-display italic">FLEETDASH PRO</h1>
-                    <p className="text-indigo-100 text-xs font-bold uppercase tracking-[0.2em] mt-1 opacity-80">The Secure Gateway</p>
+                    <img src="/assets/logo.png" alt="FleetDash Enterprise" className="h-16 w-auto relative z-10 mb-2 drop-shadow-xl" />
+                    <p className="text-indigo-100 text-[10px] font-bold uppercase tracking-[0.3em] mt-1 opacity-80 relative z-10">Secure Gateway Node</p>
                 </div>
 
                 <div className="p-8 pb-10">

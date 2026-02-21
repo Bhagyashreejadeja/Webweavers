@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Truck, Bell, User, ChevronDown, Menu, X, LogOut, Settings } from 'lucide-react';
 
@@ -18,19 +19,9 @@ const Header = ({ notificationCount = 3 }) => {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-16 gap-4">
                     {/* Logo */}
-                    <motion.div
-                        initial={{ opacity: 0, x: -16 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        className="flex items-center gap-3 flex-shrink-0"
-                    >
-                        <div className="w-9 h-9 bg-brown-600 rounded-xl flex items-center justify-center shadow-md">
-                            <Truck size={18} className="text-white" />
-                        </div>
-                        <div className="hidden sm:flex flex-col leading-tight">
-                            <span className="font-bold text-brown-900 text-base font-display tracking-tight">FleetDash</span>
-                            <span className="text-[10px] text-brown-400 font-medium uppercase tracking-widest">Pro</span>
-                        </div>
-                    </motion.div>
+                    <Link to="/admin/dashboard" className="flex items-center gap-3 flex-shrink-0">
+                        <img src="/assets/logo.png" alt="FleetDash" className="h-9 w-auto" />
+                    </Link>
 
                     {/* Nav Links Removed — Moved to Sidebar */}
                     <div className="flex-1" />
