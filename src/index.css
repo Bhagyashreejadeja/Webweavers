@@ -1,68 +1,121 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+/* ── Custom theme tokens ──────────────────────────────────────────────────── */
+@theme {
+  /* Pastel brown palette */
+  --color-brown-50: #fdf8f4;
+  --color-brown-100: #f5e9dc;
+  --color-brown-200: #ead3bc;
+  --color-brown-300: #dbb897;
+  --color-brown-400: #c99870;
+  --color-brown-500: #b87c51;
+  --color-brown-600: #9e6340;
+  --color-brown-700: #7d4e33;
+  --color-brown-800: #5e3b27;
+  --color-brown-900: #3e271a;
+  --color-cream: #fdf8f4;
+  --color-sand: #f0e6d6;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Outfit', Inter, sans-serif;
+
+  /* Shadows */
+  --shadow-card: 0 2px 16px 0 rgba(184, 124, 81, 0.08);
+  --shadow-card-hover: 0 8px 32px 0 rgba(184, 124, 81, 0.18);
+  --shadow-glass: 0 4px 24px 0 rgba(0, 0, 0, 0.06);
+
+  /* Keyframes */
+  --animate-shimmer: shimmer 1.5s infinite;
+
+  @keyframes shimmer {
+    0% {
+      background-position: -400px 0;
+    }
+
+    100% {
+      background-position: 400px 0;
+    }
+  }
 }
 
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
-a:hover {
-  color: #535bf2;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
+  background-color: var(--color-cream);
+  color: var(--color-brown-900);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
   min-height: 100vh;
 }
 
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
 }
 
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
+/* ── Skeleton shimmer ─────────────────────────────────────────────────────── */
+.skeleton {
+  border-radius: 0.75rem;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(90deg,
+      var(--color-brown-100) 0%,
+      var(--color-brown-50) 50%,
+      var(--color-brown-100) 100%);
+  background-size: 400px 100%;
+  animation: shimmer 1.5s infinite;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+/* ── Progress bar ─────────────────────────────────────────────────────────── */
+.progress-bar {
+  height: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-brown-100);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.7s ease-out;
+}
+
+/* ── Circular progress (SVG rotate) ──────────────────────────────────────── */
+.circular-progress {
+  transform: rotate(-90deg);
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-sand);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-brown-300);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brown-500);
 }
