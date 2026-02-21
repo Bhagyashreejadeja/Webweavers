@@ -105,18 +105,18 @@ const VehicleRegistry = () => {
 
                     {/* Desktop Table */}
                     <div className="bg-white rounded-2xl border border-brown-100 shadow-sm overflow-hidden overflow-x-auto">
-                        <table className="w-full text-left border-collapse min-w-[800px]">
+                        <table className="w-full border-collapse min-w-[900px]">
                             <thead>
-                                <tr className="bg-brown-50/50">
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider">Plate</th>
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider">Model</th>
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider">Type</th>
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider">Capacity (kg)</th>
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider">Status</th>
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider">Actions</th>
+                                <tr className="bg-brown-50/70 border-b border-brown-100">
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-left">Plate</th>
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-left">Model</th>
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-left">Type</th>
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-center">Capacity</th>
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-center">Status</th>
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-center">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-brown-50">
+                            <tbody className="divide-y divide-brown-75">
                                 {loading ? (
                                     [...Array(5)].map((_, i) => (
                                         <tr key={i}>
@@ -128,19 +128,19 @@ const VehicleRegistry = () => {
                                 ) : filteredVehicles.length > 0 ? (
                                     filteredVehicles.map((vehicle) => (
                                         <tr key={vehicle.id} className="hover:bg-brown-50/30 transition-colors group">
-                                            <td className="px-6 py-4">
+                                            <td className="px-6 py-5 border-r border-brown-50">
                                                 <span className="inline-block px-3 py-1 bg-brown-100 rounded-lg text-brown-800 font-mono text-sm font-bold">
                                                     {vehicle.plate}
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-4 font-semibold text-brown-900">{vehicle.model || 'Unknown'}</td>
-                                            <td className="px-6 py-4">
+                                            <td className="px-6 py-5 font-semibold text-brown-900 border-r border-brown-50">{vehicle.model || 'Unknown'}</td>
+                                            <td className="px-6 py-5 border-r border-brown-50">
                                                 <span className="text-sm text-brown-600">{vehicle.type}</span>
                                             </td>
-                                            <td className="px-6 py-4">
-                                                <span className="text-sm font-medium text-brown-700">{vehicle.capacity_kg || '25,000'} kg</span>
+                                            <td className="px-6 py-5 text-center border-r border-brown-50">
+                                                <span className="text-sm font-bold text-brown-700">{vehicle.capacity_kg || '25,000'}</span>
                                             </td>
-                                            <td className="px-6 py-4">
+                                            <td className="px-6 py-5 text-center border-r border-brown-50">
                                                 <span className={`px-3 py-1 rounded-full text-xs font-bold ${vehicle.status === 'Ready' || vehicle.status === 'Idle'
                                                     ? 'bg-green-100 text-green-700'
                                                     : vehicle.status === 'Busy'
@@ -150,8 +150,8 @@ const VehicleRegistry = () => {
                                                     {vehicle.status}
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-4">
-                                                <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <td className="px-6 py-5 text-center">
+                                                <div className="flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                                                     <button className="p-2 hover:bg-brown-100 border border-transparent hover:border-brown-200 rounded-lg text-brown-400 hover:text-brown-700 transition-all">
                                                         <ChevronRight size={18} />
                                                     </button>

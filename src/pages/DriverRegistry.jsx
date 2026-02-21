@@ -94,19 +94,19 @@ const DriverRegistry = () => {
 
                     {/* Table */}
                     <div className="bg-white rounded-2xl border border-brown-100 shadow-sm overflow-hidden overflow-x-auto">
-                        <table className="w-full text-left border-collapse min-w-[900px]">
+                        <table className="w-full border-collapse min-w-[1000px]">
                             <thead>
-                                <tr className="bg-brown-50/50">
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider">Name</th>
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider">License#</th>
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider">Expiry</th>
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider text-center">Completion Rate</th>
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider text-center">Safety Score</th>
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider text-center">Complaints</th>
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider">Duty Status</th>
+                                <tr className="bg-brown-50/70 border-b border-brown-100">
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-left">Name</th>
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-left">License#</th>
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-center">Expiry</th>
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-center">Completion %</th>
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-center">Safety Score</th>
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-center">Issues</th>
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-center">Duty Status</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-brown-50">
+                            <tbody className="divide-y divide-brown-75">
                                 {loading ? (
                                     [...Array(4)].map((_, i) => (
                                         <tr key={i}>
@@ -120,7 +120,7 @@ const DriverRegistry = () => {
                                         const expired = isLicenseExpired(driver.expiry);
                                         return (
                                             <tr key={driver.id} className="hover:bg-brown-50/30 transition-colors group">
-                                                <td className="px-6 py-4">
+                                                <td className="px-6 py-5 border-r border-brown-50">
                                                     <div className="flex items-center gap-3">
                                                         <div className="w-8 h-8 bg-brown-100 rounded-full flex items-center justify-center text-brown-600 font-bold text-xs uppercase">
                                                             {driver.name.charAt(0)}
@@ -128,29 +128,29 @@ const DriverRegistry = () => {
                                                         <span className="font-bold text-brown-900">{driver.name}</span>
                                                     </div>
                                                 </td>
-                                                <td className="px-6 py-4 text-sm font-mono text-brown-600 uppercase">{driver.license}</td>
-                                                <td className="px-6 py-4">
-                                                    <div className={`flex items-center gap-2 text-sm font-semibold ${expired ? 'text-red-500' : 'text-brown-500'}`}>
+                                                <td className="px-6 py-5 text-sm font-mono text-brown-600 uppercase border-r border-brown-50">{driver.license}</td>
+                                                <td className="px-6 py-5 text-center border-r border-brown-50">
+                                                    <div className={`flex items-center justify-center gap-2 text-xs font-semibold ${expired ? 'text-red-500' : 'text-brown-500'}`}>
                                                         {expired ? <ShieldAlert size={14} /> : <Calendar size={14} />}
                                                         {new Date(driver.expiry).toLocaleDateString('en-GB', { year: '2-digit', month: '2-digit' })}
                                                     </div>
                                                 </td>
-                                                <td className="px-6 py-4 text-center">
+                                                <td className="px-6 py-5 text-center border-r border-brown-50">
                                                     <span className="text-sm font-bold text-brown-800">{driver.completion}%</span>
                                                 </td>
-                                                <td className="px-6 py-4 text-center">
+                                                <td className="px-6 py-5 text-center border-r border-brown-50">
                                                     <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-green-50 text-green-700 rounded-full text-xs font-bold">
                                                         <CheckCircle2 size={12} />
                                                         {driver.safety}%
                                                     </div>
                                                 </td>
-                                                <td className="px-6 py-4 text-center">
+                                                <td className="px-6 py-5 text-center border-r border-brown-50">
                                                     <span className={`text-sm font-bold ${driver.complaints > 2 ? 'text-red-600' : 'text-brown-800'}`}>
                                                         {driver.complaints}
                                                     </span>
                                                 </td>
-                                                <td className="px-6 py-4">
-                                                    <div className="flex items-center gap-2">
+                                                <td className="px-6 py-5 text-center">
+                                                    <div className="flex items-center justify-center gap-2">
                                                         <div className={`w-2 h-2 rounded-full ${driver.duty === 'On Duty' ? 'bg-green-500 animate-pulse' :
                                                             driver.duty === 'Taking a Break' ? 'bg-amber-500' : 'bg-red-500'
                                                             }`} />

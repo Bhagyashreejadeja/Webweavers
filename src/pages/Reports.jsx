@@ -129,32 +129,32 @@ const Reports = () => {
                     </div>
 
                     {/* Financial Summary Table */}
-                    <div className="bg-white rounded-2xl border border-brown-100 shadow-sm overflow-hidden">
-                        <div className="px-6 py-4 border-b border-brown-50 flex items-center justify-between bg-brown-50/30">
+                    <div className="w-full bg-white rounded-2xl border border-brown-100 shadow-sm overflow-hidden">
+                        <div className="px-6 py-5 border-b border-brown-50 flex items-center justify-between bg-brown-50/50">
                             <h3 className="text-lg font-bold text-brown-900">Financial Summary of Month</h3>
                             <div className="flex items-center gap-2 text-xs font-bold text-brown-400">
                                 <Calendar size={14} /> FEB 2026
                             </div>
                         </div>
                         <div className="overflow-x-auto">
-                            <table className="w-full text-left">
+                            <table className="w-full border-collapse min-w-[800px]">
                                 <thead>
-                                    <tr className="bg-brown-50/20 text-xs font-bold text-brown-400 uppercase tracking-wider">
-                                        <th className="px-6 py-4">Month</th>
-                                        <th className="px-6 py-4">Revenue</th>
-                                        <th className="px-6 py-4">Fuel Cost</th>
-                                        <th className="px-6 py-4">Maintenance</th>
-                                        <th className="px-6 py-4">Net Profit</th>
+                                    <tr className="bg-brown-50/70 border-b border-brown-100 text-xs font-bold text-brown-500 uppercase tracking-wider">
+                                        <th className="px-6 py-5 text-left">Month</th>
+                                        <th className="px-6 py-5 text-center">Revenue</th>
+                                        <th className="px-6 py-5 text-center">Fuel Cost</th>
+                                        <th className="px-6 py-5 text-center">Maintenance</th>
+                                        <th className="px-6 py-5 text-center">Net Profit</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-brown-50 text-sm">
+                                <tbody className="divide-y divide-brown-75 text-sm">
                                     {monthlySummary.map((item, i) => (
-                                        <tr key={i} className="hover:bg-brown-50/10 transition-colors">
-                                            <td className="px-6 py-4 font-bold text-brown-900">{item.month}</td>
-                                            <td className="px-6 py-4 font-semibold text-green-600">Rs. {(item.revenue / 100000).toFixed(0)}L</td>
-                                            <td className="px-6 py-4 text-brown-600">Rs. {(item.fuel / 100000).toFixed(0)}L</td>
-                                            <td className="px-6 py-4 text-brown-600">Rs. {(item.maintenance / 100000).toFixed(0)}L</td>
-                                            <td className="px-6 py-4 font-bold text-brown-900 bg-brown-50/20">Rs. {(item.profit / 100000).toFixed(0)}L</td>
+                                        <tr key={i} className="hover:bg-brown-50/30 transition-colors">
+                                            <td className="px-6 py-5 font-bold text-brown-900 border-r border-brown-50">{item.month}</td>
+                                            <td className="px-6 py-5 font-semibold text-green-600 text-center border-r border-brown-50">Rs. {(item.revenue / 100000).toFixed(0)}L</td>
+                                            <td className="px-6 py-5 text-brown-600 text-center border-r border-brown-50">Rs. {(item.fuel / 100000).toFixed(0)}L</td>
+                                            <td className="px-6 py-5 text-brown-600 text-center border-r border-brown-50">Rs. {(item.maintenance / 100000).toFixed(0)}L</td>
+                                            <td className="px-6 py-5 font-bold text-brown-900 text-center bg-brown-50/30">Rs. {(item.profit / 100000).toFixed(0)}L</td>
                                         </tr>
                                     ))}
                                 </tbody>

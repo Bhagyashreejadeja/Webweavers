@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-primary: #8B735B; /* Pastel Brown */
+  --color-primary-light: #CDB79E;
+  --color-primary-dark: #5D4037;
+  --color-surface: #FDFBF9;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-gray-900 font-sans;
+  }
+}

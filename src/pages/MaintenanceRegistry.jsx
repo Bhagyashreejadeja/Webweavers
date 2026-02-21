@@ -123,18 +123,18 @@ const MaintenanceRegistry = () => {
 
                     {/* Desktop Table */}
                     <div className="bg-white rounded-2xl border border-brown-100 shadow-sm overflow-hidden overflow-x-auto">
-                        <table className="w-full text-left border-collapse min-w-[800px]">
+                        <table className="w-full border-collapse min-w-[900px]">
                             <thead>
-                                <tr className="bg-brown-50/50">
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider">Log ID</th>
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider">Vehicle</th>
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider">Issue/Service</th>
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider">Date</th>
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider">Cost</th>
-                                    <th className="px-6 py-4 text-xs font-bold text-brown-400 uppercase tracking-wider">Status</th>
+                                <tr className="bg-brown-50/70 border-b border-brown-100">
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-left">Log ID</th>
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-left">Vehicle</th>
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-left">Issue/Service</th>
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-center">Date</th>
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-center">Cost</th>
+                                    <th className="px-6 py-5 text-xs font-bold text-brown-500 uppercase tracking-wider text-center">Status</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-brown-50">
+                            <tbody className="divide-y divide-brown-75">
                                 {loading && logs.length === 0 ? (
                                     [...Array(5)].map((_, i) => (
                                         <tr key={i}>
@@ -146,24 +146,24 @@ const MaintenanceRegistry = () => {
                                 ) : filteredLogs.length > 0 ? (
                                     filteredLogs.map((log) => (
                                         <tr key={log.id} className="hover:bg-brown-50/30 transition-colors group">
-                                            <td className="px-6 py-4">
+                                            <td className="px-6 py-5 border-r border-brown-50">
                                                 <span className="font-mono font-bold text-brown-900">#{log.id}</span>
                                             </td>
-                                            <td className="px-6 py-4">
+                                            <td className="px-6 py-5 border-r border-brown-50">
                                                 <span className="inline-block px-2 py-0.5 bg-brown-100 rounded text-xs font-bold text-brown-700">
                                                     {log.vehiclePlate}
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-4 text-sm font-semibold text-brown-900">{log.issue}</td>
-                                            <td className="px-6 py-4 text-sm text-brown-500">
+                                            <td className="px-6 py-5 text-sm font-semibold text-brown-900 border-r border-brown-50">{log.issue}</td>
+                                            <td className="px-6 py-5 text-center text-sm text-brown-500 border-r border-brown-50">
                                                 {new Date(log.date).toLocaleDateString('en-IN', { day: '2-digit', month: '2-digit' })}
                                             </td>
-                                            <td className="px-6 py-4">
+                                            <td className="px-6 py-5 text-center border-r border-brown-50">
                                                 <span className="text-sm font-bold text-brown-800">
                                                     {log.cost ? `₹${(log.cost / 1000).toFixed(0)}k` : '—'}
                                                 </span>
                                             </td>
-                                            <td className="px-6 py-4">
+                                            <td className="px-6 py-5 text-center">
                                                 <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${log.status === 'Completed'
                                                     ? 'bg-green-100 text-green-700'
                                                     : log.status === 'In Progress'
