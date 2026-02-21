@@ -12,7 +12,8 @@ import {
     ChevronRight,
     LogOut
 } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { supabase } from '../services/supabaseClient';
 
 
 
@@ -40,7 +41,14 @@ const SidebarLink = ({ icon: Icon, label, path, active }) => (
 
 const Sidebar = () => {
     const location = useLocation();
+    const navigate = useNavigate();
     const currentPath = location.pathname;
+
+    const handleLogout = async () => {
+        await supabase.auth.signOut();
+        navigate('/login');
+    };
+
 
 
     const mainLinks = [
@@ -95,7 +103,10 @@ const Sidebar = () => {
                     />
                 ))}
 
-                <button className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-400 hover:bg-red-50 hover:text-red-600 transition-all mt-4 group">
+                <button
+                    onClick={handleLogout}
+                    className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-400 hover:bg-red-50 hover:text-red-600 transition-all mt-4 group"
+                >
                     <LogOut size={20} />
                     <span className="text-sm font-semibold">Logout</span>
                 </button>

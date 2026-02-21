@@ -9,6 +9,10 @@ import DriverRegistry from './pages/DriverRegistry';
 import TripDispatcher from './pages/TripDispatcher';
 import MaintenanceRegistry from './pages/MaintenanceRegistry';
 import Reports from './pages/Reports';
+import Login from './pages/Login';
+import TacticalHud from './pages/TacticalHud';
+
+
 
 
 
@@ -38,14 +42,20 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/" element={<Login />} />
+        <Route path="/login" element={<Navigate to="/" replace />} />
+        <Route path="/tactical-hud" element={<TacticalHud />} />
         <Route
-          path="/"
+          path="/admin/dashboard"
           element={
             <MainLayout>
               <Dashboard />
             </MainLayout>
           }
         />
+
+
+
         <Route
           path="/vehicles"
           element={
