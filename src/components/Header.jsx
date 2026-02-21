@@ -32,22 +32,10 @@ const Header = ({ notificationCount = 3 }) => {
                         </div>
                     </motion.div>
 
-                    {/* Nav Links (hidden on mobile) */}
-                    <nav className="hidden md:flex items-center gap-1">
-                        {['Dashboard', 'Fleet', 'Routes', 'Reports'].map((item, i) => (
-                            <button
-                                key={item}
-                                id={`nav-${item.toLowerCase()}`}
-                                className={`px-4 py-2 rounded-xl text-sm font-medium transition-all
-                  ${i === 0
-                                        ? 'bg-brown-100 text-brown-800 font-semibold'
-                                        : 'text-brown-500 hover:bg-brown-50 hover:text-brown-800'
-                                    }`}
-                            >
-                                {item}
-                            </button>
-                        ))}
-                    </nav>
+                    {/* Nav Links Removed — Moved to Sidebar */}
+                    <div className="flex-1" />
+
+
 
                     {/* Right side */}
                     <div className="flex items-center gap-2">

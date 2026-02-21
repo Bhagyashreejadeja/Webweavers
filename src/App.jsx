@@ -4,18 +4,35 @@ import Header from './components/Header';
 import Dashboard from './pages/Dashboard';
 import './index.css';
 
+import VehicleRegistry from './pages/VehicleRegistry';
+import DriverRegistry from './pages/DriverRegistry';
+import TripDispatcher from './pages/TripDispatcher';
+import MaintenanceRegistry from './pages/MaintenanceRegistry';
+import Reports from './pages/Reports';
+
+
+
+
+import Sidebar from './components/Sidebar';
+
 // MainLayout wraps every page
 const MainLayout = ({ children }) => (
-  <div className="min-h-screen bg-cream flex flex-col">
-    <Header notificationCount={3} />
-    <div className="flex-1">
-      {children}
+  <div className="min-h-screen bg-cream flex">
+    <Sidebar />
+    <div className="flex-1 ml-64 flex flex-col">
+      <Header notificationCount={3} />
+      <div className="flex-1 overflow-y-auto pt-4">
+        {children}
+      </div>
+
+
+      <footer className="text-center py-8 text-xs text-brown-300 border-t border-brown-100 mt-auto bg-white/50">
+        © {new Date().getFullYear()} FleetDash Pro — Asset management & Trip Dispatcher
+      </footer>
     </div>
-    <footer className="text-center py-5 text-xs text-brown-300 border-t border-brown-100">
-      © {new Date().getFullYear()} FleetDash Pro — Built for Fleet Managers
-    </footer>
   </div>
 );
+
 
 function App() {
   return (
@@ -29,11 +46,56 @@ function App() {
             </MainLayout>
           }
         />
+        <Route
+          path="/vehicles"
+          element={
+            <MainLayout>
+              <VehicleRegistry />
+            </MainLayout>
+          }
+        />
+        <Route
+          path="/drivers"
+          element={
+            <MainLayout>
+              <DriverRegistry />
+            </MainLayout>
+          }
+        />
+
+        <Route
+          path="/trips"
+          element={
+            <MainLayout>
+              <TripDispatcher />
+            </MainLayout>
+          }
+        />
+        <Route
+          path="/maintenance"
+          element={
+            <MainLayout>
+              <MaintenanceRegistry />
+            </MainLayout>
+          }
+        />
+        <Route
+          path="/reports"
+          element={
+            <MainLayout>
+              <Reports />
+            </MainLayout>
+          }
+        />
+
+
+
         {/* Catch-all → dashboard */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );
 }
+
 
 export default App;
