@@ -111,20 +111,28 @@ const Reports = () => {
                                 <line x1="0" y1="75%" x2="100%" y2="75%" stroke="currentColor" strokeDasharray="4 4" />
                             </svg>
                             {/* Realistic Bar/Line hybrid visualization */}
-                            {trends.fuelEfficiency.map((val, i) => (
-                                <div key={i} className="flex-1 flex flex-col items-center group">
-                                    <motion.div
-                                        initial={{ height: 0 }}
-                                        animate={{ height: `${(val / 20) * 100}%` }}
-                                        className="w-full max-w-[40px] bg-amber-200/50 rounded-t-xl group-hover:bg-amber-400 transition-all relative"
-                                    >
-                                        <div className="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap text-[10px] font-bold text-amber-700 bg-white px-1.5 py-0.5 rounded shadow-sm border border-amber-100">
-                                            {val} km/L
-                                        </div>
-                                    </motion.div>
-                                    <span className="text-[10px] font-bold text-brown-400 mt-2 uppercase tracking-tighter">Day {i + 1}</span>
+                            {trends?.fuelEfficiency?.length > 0 ? (
+                                trends.fuelEfficiency.map((val, i) => (
+                                    <div key={i} className="flex-1 flex flex-col items-center group">
+                                        <motion.div
+                                            initial={{ height: 0 }}
+                                            animate={{ height: `${(val / 20) * 100}%` }}
+                                            transition={{ type: 'spring', damping: 15, stiffness: 100 }}
+                                            className="w-full max-w-[44px] bg-amber-400 rounded-t-xl hover:bg-amber-500 transition-all relative shadow-sm"
+                                        >
+                                            <div className="absolute -top-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all whitespace-nowrap text-[10px] font-black text-white bg-slate-900 px-2 py-1 rounded-lg shadow-lg z-10">
+                                                {val} km/L
+                                            </div>
+                                        </motion.div>
+                                        <span className="text-[10px] font-black text-brown-400 mt-3 uppercase tracking-tighter">Day {i + 1}</span>
+                                    </div>
+                                ))
+                            ) : (
+                                <div className="absolute inset-0 flex items-center justify-center text-brown-300 text-xs italic">
+                                    No data available for the selected period
                                 </div>
-                            ))}
+                            )}
+
                         </div>
                     </div>
 
@@ -175,16 +183,18 @@ const Reports = () => {
 };
 
 // Simple icon alias for Activity
-const Activity = (props) => (
-    <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-activity">
+const Activity = ({ size = 24, ...props }) => (
+    <svg {...props} xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-activity">
         <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
     </svg>
 );
 
-const ChevronRight = (props) => (
-    <svg {...props} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-right">
+
+const ChevronRight = ({ size = 24, ...props }) => (
+    <svg {...props} xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-right">
         <path d="m9 18 6-6-6-6" />
     </svg>
 );
+
 
 export default Reports;
